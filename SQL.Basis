@@ -1,0 +1,505 @@
+create database sql_introo;
+use sql_introo;
+create table sql_introo(name varchar(20),age int, sex char(10), city varchar(20),salary float);
+describe sql_introo;
+insert into sql_introo values ('shaji',21,'f','dindugal', 500000),
+('nithiya',19,'f','kanyakumari',750000),
+('birundha',19,'f','theni',650000),
+('adithiya',18,'f','kanyakumari',70000),
+('kaviya',21,'f','madurai',80000),
+('varthini',22,'f','bodi',69000),
+('vaishnavi',21,'f','kadalur',90000);
+select*from sql_introo;
+select distinct city from sql_introo;
+select count(name)  from sql_introo;
+select count(name) as count_name from sql_introo;
+select sum(salary) as Salary_sql from sql_introo;
+select avg(salary) from sql_introo;
+#operater in where
+select * from sql_introo where salary between 500000 and 750000;
+select * from sql_introo where age < 21 and salary <750000;
+
+#group fumction
+select sex, sum(salary) as total_salary from sql_introo group by sex;
+select sex, avg(salary) as total_salary from sql_introo group by sex;
+
+
+select*from sql_introo order by salary;
+select * from sql_introo order by salary desc;
+
+select name, age, salary from sql_introo;
+select * from sql_introo where age>20;
+select*from sql_introo where age<20;
+select name,sex,city from sql_introo where age=19;
+select name, age, sex from sql_introo where city='kanyakumari';
+select*from sql_introo;
+
+create database coursee;
+use coursee;
+create table coursee(name varchar(20),sex char(10), id int, dept varchar(15),age int);
+describe course;
+insert into coursee values('afridi','m',501,'law',34),
+('karishma','f',502,'b.com',23),
+('asmi','f',503,'english',21),
+('nasir','m',504,'bussniess',36),
+("mubarak",'m',505,'physic',29),
+('abshana','f',506,'fintech',38),
+('sajna','f',507,'hr',32),
+('shaji','f',508,'IT',21);
+select*from coursee;
+select distinct name from course;
+select count(name) as count_name from course;
+select name,id,dept from course;
+select name , id, dept from course where sex='f';
+
+#operater in where
+select * from course where dept='IT' or 'hr';
+select * from course where dept in ('IT','hr');
+
+#Arithemetic operators
+select (200-15) as subtraction;
+select (10+30) as addition;
+select length("India") as order_len;
+select repeat('s ',5) as repeat_let;
+select upper('india') as letter;
+select lower ("INDIA") as letter;
+
+#data and time function
+select curdate();
+select now();
+select day(curdate());
+
+#string function
+select lcase("INDIA");
+select character_length("INDIA");
+select length("INDIA");
+select char_length("INDIA");
+
+select name,char_length(name)from course;
+select dept,char_length(dept) from course;
+select concat('I ','Love ','Myself '); 
+select name,id concat(name,",",sex) as concat_nam from course;
+select id,name concat(dept,sex) from course;
+
+select reverse("india");
+select reverse(name ) from course;
+select replace('orange is fruite','orange','pineapple');
+select ltrim("             india          ");
+select rtrim("         india       ");
+select trim("      india     ");
+
+
+select position("fruite" in 'organge is fruite');
+select position('my' in 'i love my self');
+
+select ascii('a');
+select ascii(7);
+
+#group by function
+use coursee;
+select*from coursee;
+select dept, avg(age) as depy_age from coursee group by dept;
+select dept, round(avg(age)) as depy_age from coursee group by dept;
+
+#group by and order by
+select count(dept), age as count_dept from coursee group by age
+order by count(dept) desc;
+
+#working with two table
+use classicmodels;
+create table sale (product_id int, sell_price float, quantity int, state varchar(20));
+insert into sales values(121,320.0,3,'califotnia'),
+(122,320.0,6, 'texas'),
+(121,320.0,4, 'alaska'),
+(123,290.0,2, 'texas'),
+(123,290.0,7, 'calfonia'),
+(123,290.0,9, 'washington');
+select* from sales;
+select product_id, sum(sell_price * quantity) as revenue
+from sales group by product_id;
+
+create table c_product(product_id int,cost_price float);
+insert into c_product
+values(121,270.0),
+(123,250.0),
+(125,256.0);
+
+select c.product_id, sum((s.sell_price - c.cost_price)* quantity) as profit from sales as s
+inner join c_product as c where s.product_id=c.product_id
+group by c.product_id;
+
+#having clause
+select*from sql_introo;
+use sql_introo;
+select age, avg(salary) from sql_introo
+group by age
+having avg(salary)>7500;
+
+select city,avg(salary) from sql_introo
+group by city
+having avg(salary)>7500;
+
+select city,sum(salary) from sql_introo
+group by city
+having sum(salary)>7500;
+
+select age,count(*)
+from sql_introo
+group by age
+having count(*)<2;
+
+use sql_introo;
+select *from sql_introo;
+
+select city,count(*) from sql_introo
+where city != "kanyakumari"
+group by city
+having count(*)<2;
+
+select age,count(*) from sql_introo
+group by age
+having avg(salary)>7500;
+
+#inner jooins
+create database sql_join;
+show database;
+use sql_join;
+create table cricket(cricket_id int auto_increment,name varchar(20),primary key(cricket_id));
+select*from cricket;
+create table football(football_id int auto_increment,name varchar(20),primary key(football_id));
+select*from football;
+insert into cricket (name) values
+('shaji'),('abshana'),('nithiya'),('adithiya'),('birundha'),('kaviya'),('janani');
+insert into football(name) values
+('kalpana'),('faritha'),('haritha'),('janani'),("afrin"),('jasmine'),('adithiya');
+select*from cricket as c inner join football as f on c.name=f.name;
+
+select c.cricket_id,c.name,f.football_id,f.name from cricket as c
+inner join football as f on c.name=f.name;
+
+#left join
+use classicmodels;
+select*from customers;
+select *from orders;
+select c.customerNumber,c.customerName,orderNumber,status
+from customers as c left join orders as o on c.customerNumber=o.customerNumber
+where orderNumber is null;
+
+#right join
+select*from employees;
+select c.customername,c.phone,e.employeenumber,e.email
+from customers as c right join employees as e on
+e.employeenumber = c.salesrepemployeenumber;
+
+#self join
+select concat(m.lastname,',',m.firstname) as manager,concat(e.lastname,',',e.firstname) as employees
+from employees as e inner join employees as m on m.employeenumber=e.reportsto
+order by manager;
+
+#full join
+select *from orders;
+select c.customername,o.ordernumber from customers as c left join orders as o
+on c.customernumber=o.customernumber
+union
+select c.customername,o.ordernumber from customers as c right join orders as o
+on c.customernumber=c.customernumber;
+
+#subquery
+select*from sql_introo;
+use sql_introo;
+
+select age from sql_introo
+where salary=(select max(salary)from sql_introo);
+
+select age,salary from sql_introo
+where salary<(select avg(salary)from sql_introo);
+
+create table products(prod_id int,item varchar(30),sell_price float,product_type varchar(30));
+insert into products value (101,'jewellery',90000,'luxuary'),
+(102,'tshirt',590,'not luxury'),
+(103,'laptop',5700,' luxury'),
+(104,'watch',990,'not luxury'),
+(105,'tv',3500,' luxury'),
+(106,'platinum',100000,'luxury');
+
+create table orders(order_id int,product_sold varchar(30),selling_price float);
+insert into orders 
+select prod_id,item,sell_price from products
+where prod_id in(select prod_id from products where sell_price>1000); 
+select*from orders;
+
+#update subquery
+use course;
+select *from coursee;
+update course
+set salary =salary*0.35
+where age in (select age from sql_introo where age>=20);
+
+#delete
+delete from course
+where age in (select age from coursee where age >19);
+
+#stored procedure
+use classicmodels;
+select*from sales;
+
+delimiter &&
+create procedure sell_price()
+begin
+select product_id,sell_price,state from sales
+where quantity>3;
+end &&
+delimiter ;
+
+call sell_price();
+#IN parameter
+
+use sql_introo;
+delimiter //
+create procedure sp_sortbysalary(IN var int)
+begin
+select name,age,salary from sql_introo
+order by salary desc limit var;
+end//
+delimiter ;
+
+call sp_sortbysalary(5);
+
+#update sp
+delimiter //
+create procedure update_salaryy(IN  temp_name varchar(20),new_salary float)
+begin
+update sql_introo set
+salary=new_salary where name = temp_name;
+end //
+delimiter ;
+select*from sql_introo;
+call update_salaryy('varthini', 80000);
+
+#sp using out
+use coursee;
+
+
+delimiter //
+create procedure sp_countemployees(out total_emp int)
+begin
+select count(name) into total_emp from coursee
+where sex ='f';
+end //
+delimiter ;
+
+call sp_countemployees(@f_emp);
+select @f_emp as female_emp;
+
+create table student(st_roll int, age int, name varchar(30),mark float);
+delimiter //
+create trigger marks_verify
+before insert on student
+for each row 
+if new.mark<0 then set new.mark=50;
+end if ; //
+
+insert into student value(501,20,'sur',-20.0),(502,25,'sar',94),(503,32,'ram',120),(504,30,'ragv',-35.0);
+
+select*from student;
+
+#view function
+use classicmodels;
+select*from customers;
+
+create view cust_detail
+as
+select customername,phone,city from customers;
+
+select*from cust_details;
+
+create view product_description
+as 
+select productname,quantityinstock,msrp,textdescription
+from product as p inner join productlines as pl
+on p.productline=pl.productline;
+
+select*from product_description;
+select*from  vechile_des;
+
+#rename describtion
+rename table product_description
+to vechile_des;
+
+show full tables
+where table_type='VIEW';
+
+#windiw function
+use sql_introo;
+select name,age,city,sum(salary) over(partition by city) from sql_introo;
+
+select row_number() over (order by salary)
+as row_num,name,salary from sql_introo
+order by salary;
+
+select name,ciy ,row_number()
+ over (partition by name order by city) from sql_introo;
+ 
+ create table demo(var_a int);
+ insert into demo
+ value(101),(102),(102),(103),(104),(105),(105),(106),(107);
+ 
+ select*from demo;
+ select var_a,
+ rank() over (order by var_a) as test_rank from demo;
+ 
+ 
+ select name,age,salary, first_value(name)
+ over (order by salary desc) from sql_introo;
+ 
+ select name,age,salary,first_value(name)
+ over(partition by age order by salary desc) from sql_introo;
+ 
+ 
+ use mysql_pythonn;
+ select*from orders;
+ 
+ use exceldata;
+ select*from employee;
+ show employee;
+ select count(department)from employee;
+ 
+ use sales;
+ show tables;
+ select * from sales_data_sample;
+ select distinct ordernumber from sales_data_sample;
+ 
+ describe sales_data_sample;
+ 
+ select count(*) as total_sale from sales_data_sample;
+ 
+ select sum(sales)  as total_sales from sales_data_sample;
+ 
+select distinct productline from sales_data_sample;
+select ordernumber,sales from sales_data_sample order by sales desc;
+
+# monthly sales summary
+select month_id, year_id,sum(sales) from sales_data_sample
+group by month_id, year_id
+order by year_id, month_id desc;
+
+
+#Top 5 products by sales
+select productline,sum(sales) as revenue from sales_data_sample
+group by productline
+order by revenue desc
+limit 5;
+
+#Total revenue by country
+select country,sum(sales) as total from sales_data_sample
+group by country
+order by total desc
+
+#order status analysis (shipped/cancled)
+select status ,count(*) from sales_data_sample
+group by status;
+
+
+#average sales per idea size
+select dealsize,avg(sales) from C
+group by dealsize;
+
+use sales;
+
+#sales trend over multiple years using window function
+select customername, sum(sales) as total_salary,
+rank()over(order by sum(sales) desc)
+from sales_data_sample
+group by customername;
+
+select year_id,sum(sales) as totall,
+rank() over(order by sum(sales) desc)
+from sales_data_sample
+group by year_id;
+
+#year on year growth percentage
+select year_id,sum(sales) as revenuee, 
+LAG(sum(sales))over(order by year_id) as previous,
+((sum(sales) - LAG(sum(sales))over(order by year_id)) / LAG(sum(sales))over(order by year_id) * 100 as growth
+from sales_data_sample
+group by year_id;
+
+
+SELECT 
+    YEAR_ID,
+    SUM(SALES) AS revenue,
+    LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID) AS previous_year_revenue,
+    ROUND(
+        ((SUM(SALES) - LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID)) /
+         LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID)) * 100, 2
+    ) AS yoy_growth_percent
+FROM sales_data_sample
+GROUP BY YEAR_ID
+ORDER BY YEAR_ID;
+
+
+
+#predict high value custimrs using ranking
+
+select customername,sum(sales),
+rank()over(order by sum(sales)desc)
+from sales_data_sample
+group by customername; 
+
+# Top product by region
+with region_product as(
+select productline,country,sum(sales) as total_sales,
+rank()over(partition by country order by sum(sales)desc) as rank_region
+from  sales_data_sample
+group by country,productline)
+select*from region_product where rank_region =1;
+
+DELIMITER //
+CREATE PROCEDURE sales_forecast()
+BEGIN
+    SELECT 
+        YEAR_ID,
+        SUM(SALES) AS yearly_sales,
+        LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID) AS previous_year,
+        ROUND(
+            ((SUM(SALES) - LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID)) /
+              LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID)) * 100, 2
+        ) AS yoy_growth,
+        ROUND(SUM(SALES) * (1 + (
+            ((SUM(SALES) - LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID)) /
+              LAG(SUM(SALES)) OVER (ORDER BY YEAR_ID))
+         )), 2) AS forecast_next_year_sales
+    FROM sales_data_sample
+    GROUP BY YEAR_ID
+    ORDER BY YEAR_ID;
+END //
+DELIMITER ;
+
+call sales_forecast();
+
+#. Forecast top 5 customers’ future revenue
+
+with ranked_customer as(
+select customername,sum(sales) as total_sales,
+rank()over(order by sum(sales)desc) as rnk
+from  sales_data_sample
+group by customername )
+select*,round(total_sales*1.10,2) as forecast
+from ranked_customer
+where rnk<=5;
+
+#Stored Procedure to view order summary
+delimiter //
+create procedure order_summary (IN order_no int)
+begin
+select customername,status,sum(sales)as total_sales,ordernumber
+from sales_data_sample
+where ordernumber=order_no
+group by customername,status,ordernumber;
+end //
+delimiter ;
+
+call order_summary(10417);
+
+
+select*from sales_data_sample;
